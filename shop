@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musawer Shop</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Tahoma,Arial,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#222;
+}
+
+header{
+    background:#111;
+    color:white;
+    padding:15px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.header-box{
+    max-width:1100px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.cart-btn{
+    background:white;
+    color:#111;
+    border:0;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.hero{
+    background:linear-gradient(135deg,#111,#444);
+    color:white;
+    padding:45px 20px;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+.hero p{
+    color:#ddd;
+    margin-bottom:20px;
+}
+
+.search{
+    max-width:700px;
+    margin:20px auto;
+    display:flex;
+    gap:10px;
+}
+
+.search input{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    outline:none;
+    font-size:16px;
+}
+
+.categories{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    max-width:1100px;
+    margin:20px auto;
+    padding:5px;
+}
+
+.categories button{
+    border:0;
+    background:white;
+    padding:10px 18px;
+    border-radius:20px;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+.categories button.active{
+    background:#111;
+    color:white;
+}
+
+.products{
+    max-width:1100px;
+    margin:auto;
+    padding:10px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:18px;
+}
+
+.card{
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 3px 15px rgba(0,0,0,.08);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    background:#eee;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.card h3{
+    margin-bottom:8px;
+}
+
+.price{
+    font-weight:bold;
+    font-size:19px;
+    margin:10px 0;
+}
+
+.add{
+    width:100%;
+    border:0;
+    background:#111;
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.add:active{
+    transform:scale(.98);
+}
+
+.empty{
+    text-align:center;
+    padding:50px;
+    color:#777;
+}
+
+/* Modal */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    z-index:2000;
+    padding:20px;
+}
+
+.modal-box{
+    background:white;
+    max-width:550px;
+    margin:30px auto;
+    border-radius:18px;
+    padding:20px;
+    max-height:90vh;
+    overflow:auto;
+}
+
+.close{
+    float:left;
+    border:0;
+    background:#eee;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    border-bottom:1px solid #eee;
+    padding:12px 0;
+}
+
+.qty button{
+    width:30px;
+    height:30px;
+    border:0;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+.total{
+    font-size:20px;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+.order-form input,
+.order-form textarea,
+.order-form select{
+    width:100%;
+    padding:12px;
+    margin:7px 0;
+    border:1px solid #ddd;
+    border-radius:10px;
+    outline:none;
+}
+
+.submit{
+    width:100%;
+    background:#111;
+    color:white;
+    border:0;
+    padding:14px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+/* Admin */
+
+.admin{
+    max-width:1100px;
+    margin:40px auto;
+    padding:20px;
+    background:white;
+    border-radius:18px;
+}
+
+.admin h2{
+    margin-bottom:15px;
+}
+
+.admin input{
+    width:100%;
+    padding:12px;
+    margin:6px 0;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.admin button{
+    padding:12px 18px;
+    border:0;
+    background:#111;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:8px;
+}
+
+footer{
+    margin-top:50px;
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px 15px;
+}
+
+@media(max-width:600px){
+    .hero h1{
+        font-size:25px;
+    }
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .card img{
+        height:170px;
+    }
+
+    .card-content{
+        padding:10px;
+    }
+
+    .card h3{
+        font-size:14px;
+    }
+
+    .price{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-box">
+<div class="logo">🛍️ Musawer Shop</div>
+
+<button class="cart-btn" onclick="openCart()">
+🛒 سبد خرید (<span id="cartCount">0</span>)
+</button>
+</div>
+</header>
+
+<section class="hero">
+<h1>به Musawer Shop خوش آمدید</h1>
+<p>محصولات باکیفیت را آسان سفارش بده</p>
+</section>
+
+<div class="search">
+<input
+type="text"
+id="searchInput"
+placeholder="🔍 جستجوی محصول..."
+oninput="renderProducts()">
+</div>
+
+<div class="categories">
+<button class="active" onclick="filterCategory('همه',this)">همه</button>
+<button onclick="filterCategory('کریم',this)">کریم</button>
+<button onclick="filterCategory('آرایشی',this)">آرایشی</button>
+<button onclick="filterCategory('عطر',this)">عطر</button>
+<button onclick="filterCategory('لوازم جانبی',this)">لوازم جانبی</button>
+</div>
+
+<div id="products" class="products"></div>
+
+<!-- CART -->
+
+<div id="cartModal" class="modal">
+
+<div class="modal-box">
+
+<button class="close" onclick="closeCart()">×</button>
+
+<h2>🛒 سبد خرید</h2>
+
+<div id="cartItems"></div>
+
+<div class="total">
+مجموع: <span id="totalPrice">0</span> افغانی
+</div>
+
+<h3>📦 ثبت سفارش</h3>
+
+<form class="order-form" onsubmit="submitOrder(event)">
+
+<input
+id="customerName"
+placeholder="نام شما"
+required>
+
+<input
+id="customerPhone"
+placeholder="شماره تماس"
+required>
+
+<textarea
+id="customerAddress"
+placeholder="آدرس دقیق"
+rows="3"
+required></textarea>
+
+<select id="payment">
+<option>پرداخت هنگام تحویل</option>
+<option>پرداخت آنلاین</option>
+</select>
+
+<button class="submit">
+ثبت سفارش
+</button>
+
+</form>
+
+</div>
+</div>
+
+<!-- ADMIN -->
+
+<section class="admin">
+
+<h2>🔐 پنل مدیریت</h2>
+
+<p>برای افزودن محصول رمز مدیر را وارد کنید.</p>
+
+<input
+type="password"
+id="adminPassword"
+placeholder="رمز مدیر">
+
+<button onclick="loginAdmin()">ورود به پنل</button>
+
+<div id="adminPanel" style="display:none">
+
+<hr style="margin:20px 0">
+
+<h3>➕ افزودن محصول</h3>
+
+<input id="newName" placeholder="نام محصول">
+
+<input id="newPrice" type="number" placeholder="قیمت به افغانی">
+
+<input id="newCategory" placeholder="دسته‌بندی">
+
+<input id="newImage" placeholder="لینک عکس محصول">
+
+<button onclick="addProduct()">
+افزودن محصول
+</button>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Musawer Shop</p>
+<p>خرید آسان • سفارش سریع • کیفیت عالی</p>
+</footer>
+
+<script>
+
+let products = JSON.parse(localStorage.getItem("products")) || [
+
+{
+id:1,
+name:"کرم روشن کننده انار",
+price:450,
+category:"کریم",
+image:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd"
+},
+
+{
+id:2,
+name:"ژل شستشوی صورت",
+price:380,
+category:"کریم",
+image:"https://images.unsplash.com/photo-1556228578-8c89e6adf883"
+},
+
+{
+id:3,
+name:"عطر زنانه",
+price:650,
+category:"عطر",
+image:"https://images.unsplash.com/photo-1541643600914-78b084683601"
+},
+
+{
+id:4,
+name:"لوازم آرایشی",
+price:550,
+category:"آرایشی",
+image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348"
+}
+
+];
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+let currentCategory = "همه";
+
+function saveData(){
+
+localStorage.setItem(
+"products",
+JSON.stringify(products)
+);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+}
+
+function renderProducts(){
+
+const box =
+document.getElementById("products");
+
+const search =
+document.getElementById("searchInput")
+.value
+.toLowerCase();
+
+let filtered =
+products.filter(p=>{
+
+let categoryOK =
+currentCategory==="همه" ||
+p.category===currentCategory;
+
+let searchOK =
+p.name.toLowerCase()
+.includes(search);
+
+return categoryOK && searchOK;
+
+});
+
+if(filtered.length===0){
+
+box.innerHTML =
+'<div class="empty">محصولی پیدا نشد 😔</div>';
+
+return;
+
+}
+
+box.innerHTML =
+filtered.map(p=>`
+
+<div class="card">
+
+<img
+src="${p.image}"
+alt="${p.name}">
+
+<div class="card-content">
+
+<h3>${p.name}</h3>
+
+<p>${p.category}</p>
+
+<div class="price">
+${p.price.toLocaleString()} افغانی
+</div>
+
+<button
+class="add"
+onclick="addToCart(${p.id})">
+
+🛒 افزودن به سبد
+
+</button>
+
+</div>
+</div>
+
+`).join("");
+
+}
+
+function filterCategory(category,btn){
+
+currentCategory=category;
+
+document
+.querySelectorAll(".categories button")
+.forEach(b=>b.classList.remove("active"));
+
+btn.classList.add("active");
+
+renderProducts();
+
+}
+
+function addToCart(id){
+
+const product =
+products.find(p=>p.id===id);
+
+const existing =
+cart.find(p=>p.id===id);
+
+if(existing){
+
+existing.qty++;
+
+}else{
+
+cart.push({
+...product,
+qty:1
+});
+
+}
+
+saveData();
+
+updateCart();
+
+alert("محصول به سبد خرید اضافه شد 🛒");
+
+}
+
+function updateCart(){
+
+document.getElementById("cartCount")
+.textContent =
+cart.reduce((sum,p)=>sum+p.qty,0);
+
+}
+
+function openCart(){
+
+document.getElementById("cartModal")
+.style.display="block";
+
+renderCart();
+
+}
+
+function closeCart(){
+
+document.getElementById("cartModal")
+.style.display="none";
+
+}
+
+function renderCart(){
+
+const box =
+document.getElementById("cartItems");
+
+if(cart.length===0){
+
+box.innerHTML =
+'<p class="empty">سبد خرید خالی است.</p>';
+
+document.getElementById("totalPrice")
+.textContent="0";
+
+return;
+
+}
+
+let total=0;
+
+box.innerHTML =
+cart.map(p=>{
+
+total += p.price*p.qty;
+
+return `
+
+<div class="cart-item">
+
+<div>
+
+<strong>${p.name}</strong>
+
+<br>
+
+${p.price.toLocaleString()} افغانی
+
+</div>
+
+<div class="qty">
+
+<button onclick="changeQty(${p.id},-1)">
+−
+</button>
+
+<span>${p.qty}</span>
+
+<button onclick="changeQty(${p.id},1)">
++
+</button>
+
+</div>
+
+</div>
+
+`;
+
+}).join("");
+
+document.getElementById("totalPrice")
+.textContent =
+total.toLocaleString();
+
+}
+
+function changeQty(id,value){
+
+const item =
+cart.find(p=>p.id===id);
+
+if(!item)return;
+
+item.qty += value;
+
+if(item.qty<=0){
+
+cart =
+cart.filter(p=>p.id!==id);
+
+}
+
+saveData();
+
+updateCart();
+
+renderCart();
+
+}
+
+function submitOrder(event){
+
+event.preventDefault();
+
+if(cart.length===0){
+
+alert("سبد خرید خالی است.");
+
+return;
+
+}
+
+const name =
+document.getElementById("customerName").value;
+
+const phone =
+document.getElementById("customerPhone").value;
+
+const address =
+document.getElementById("customerAddress").value;
+
+const payment =
+document.getElementById("payment").value;
+
+let total =
+cart.reduce(
+(sum,p)=>sum+p.price*p.qty,
+0
+);
+
+let message =
+`سلام، می‌خواهم سفارش بدهم:
+
+نام: ${name}
+شماره تماس: ${phone}
+آدرس: ${address}
+روش پرداخت: ${payment}
+
+محصولات:
+`;
+
+cart.forEach(p=>{
+
+message +=
+`\n${p.name} × ${p.qty} = ${p.price*p.qty} افغانی`;
+
+});
+
+message +=
+`\n\nمجموع: ${total} افغانی`;
+
+alert(
+"سفارش شما ثبت شد!\n\n"+
+message
+);
+
+cart=[];
+
+saveData();
+
+updateCart();
+
+renderCart();
+
+}
+
+function loginAdmin(){
+
+const password =
+document.getElementById("adminPassword")
+.value;
+
+if(password==="123456"){
+
+document.getElementById("adminPanel")
+.style.display="block";
+
+alert("ورود موفق بود ✅");
+
+}else{
+
+alert("رمز اشتباه است ❌");
+
+}
+
+}
+
+function addProduct(){
+
+const name =
+document.getElementById("newName").value;
+
+const price =
+Number(document.getElementById("newPrice").value);
+
+const category =
+document.getElementById("newCategory").value;
+
+const image =
+document.getElementById("newImage").value;
+
+if(!name || !price || !category || !image){
+
+alert("تمام قسمت‌ها را پر کنید.");
+
+return;
+
+}
+
+products.push({
+
+id:Date.now(),
+
+name:name,
+
+price:price,
+
+category:category,
+
+image:image
+
+});
+
+saveData();
+
+renderProducts();
+
+document.getElementById("newName").value="";
+document.getElementById("newPrice").value="";
+document.getElementById("newCategory").value="";
+document.getElementById("newImage").value="";
+
+alert("محصول اضافه شد ✅");
+
+}
+
+renderProducts();
+
+updateCart();
+
+</script>
+
+</body>
+</html>
